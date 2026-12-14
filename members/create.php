@@ -3,7 +3,7 @@ require_once '../includes/auth_check.php'; require_once '../config/database.php'
 $error = '';
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $num = trim($_POST['member_number']); $name = trim($_POST['name']); $email = trim($_POST['email']); $status = $_POST['status'];
-    try {
+    try { 
         $stmt = $pdo->prepare("INSERT INTO members (member_number, name, email, status) VALUES (?, ?, ?, ?)");
         $stmt->execute([$num, $name, $email, $status]);
         header("Location: index.php?msg=Member registered."); exit();
